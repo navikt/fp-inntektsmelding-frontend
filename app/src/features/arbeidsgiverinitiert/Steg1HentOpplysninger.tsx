@@ -420,6 +420,19 @@ function ApiError({ error }: { error: Error | null }) {
     );
   }
 
+  if (error?.message === "GENERELL") {
+    return (
+      <Alert data-testid="generell-feil" variant="error">
+        <Heading level="3" size="small">
+          Beklager, noe gikk galt
+        </Heading>
+        <BodyShort>
+          Vi kunne ikke hente opplysningene, prøv igjen senere.
+        </BodyShort>
+      </Alert>
+    );
+  }
+
   if (error.message.includes("Fant ikke person")) {
     return (
       <Alert variant="error">
