@@ -426,9 +426,7 @@ function ApiError({ error }: { error: Error | null }) {
         <Heading level="3" size="small">
           Beklager, noe gikk galt
         </Heading>
-        <BodyShort>
-          Vi kunne ikke hente opplysningene, prøv igjen senere.
-        </BodyShort>
+        <BodyShort>Vi kunne ikke hente opplysningene.</BodyShort>
       </Alert>
     );
   }
