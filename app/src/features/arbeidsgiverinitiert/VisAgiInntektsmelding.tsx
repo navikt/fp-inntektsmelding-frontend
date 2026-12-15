@@ -32,7 +32,7 @@ export const VisAgiInntektsmelding = () => {
       as={Link}
       className="w-fit"
       disabled={opplysninger.forespørselStatus === "UTGÅTT"}
-      icon={<PencilIcon />}
+      icon={<PencilIcon aria-hidden />}
       search
       to="../dine-opplysninger"
       variant="secondary"
@@ -95,7 +95,7 @@ export const VisAgiInntektsmelding = () => {
             href={hentInntektsmeldingPdfUrl(
               gyldigAgiSkjemaState.inntektsmeldingUuid,
             )}
-            icon={<DownloadIcon />}
+            icon={<DownloadIcon aria-hidden />}
             variant="tertiary"
           >
             Last ned inntektsmeldingen

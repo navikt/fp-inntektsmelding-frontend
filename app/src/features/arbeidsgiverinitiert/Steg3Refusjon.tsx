@@ -119,7 +119,7 @@ export function Steg3Refusjon() {
           <div className="flex gap-4 justify-center">
             <Button
               as={Link}
-              icon={<ArrowLeftIcon />}
+              icon={<ArrowLeftIcon aria-hidden />}
               search
               to="../dine-opplysninger"
               variant="secondary"
@@ -128,7 +128,7 @@ export function Steg3Refusjon() {
             </Button>
             <Button
               disabled={harValgtNeiTilRefusjon}
-              icon={<ArrowRightIcon />}
+              icon={<ArrowRightIcon aria-hidden />}
               iconPosition="right"
               type="submit"
               variant="primary"

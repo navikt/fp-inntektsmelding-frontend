@@ -82,7 +82,7 @@ export const KontaktInformasjon = () => {
 
       <Button
         className="w-fit self-center"
-        icon={<ArrowRightIcon />}
+        icon={<ArrowRightIcon aria-hidden />}
         iconPosition="right"
         type="submit"
         variant="primary"

@@ -74,7 +74,7 @@ export const VisInntektsmelding = () => {
       as={Link}
       className="w-fit"
       disabled={opplysninger.forespørselStatus === "UTGÅTT"}
-      icon={<PencilIcon />}
+      icon={<PencilIcon aria-hidden />}
       to="../dine-opplysninger"
       variant="secondary"
     >
@@ -139,7 +139,7 @@ export const VisInntektsmelding = () => {
             href={hentInntektsmeldingPdfUrl(
               sisteInntektsmelding.inntektsmeldingUuid,
             )}
-            icon={<DownloadIcon />}
+            icon={<DownloadIcon aria-hidden />}
             variant="tertiary"
           >
             Last ned inntektsmeldingen
