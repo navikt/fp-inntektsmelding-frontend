@@ -495,7 +495,7 @@ function Endringsårsaker({
                 formState.errors?.endringAvInntektÅrsaker?.[index]?.årsak
                   ?.message
               }
-              label="Hva er årsaken til endringen?"
+              label={`Årsak til endring ${index + 1}`}
               {...register(`endringAvInntektÅrsaker.${index}.årsak`, {
                 required: "Må oppgis",
               })}

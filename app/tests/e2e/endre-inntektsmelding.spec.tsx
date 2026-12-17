@@ -237,7 +237,7 @@ test('burde vise "vis IM"-siden for siste innsendte IM', async ({ page }) => {
   await expect(
     await finnInputFraLabel({
       page,
-      labelText: "Hva er årsaken til endringen?",
+      labelText: "Årsak til endring 1",
     }),
   ).toHaveValue("FERIE");
   await expect(
@@ -255,8 +255,7 @@ test('burde vise "vis IM"-siden for siste innsendte IM', async ({ page }) => {
   await expect(
     await finnInputFraLabel({
       page,
-      nth: 1,
-      labelText: "Hva er årsaken til endringen?",
+      labelText: "Årsak til endring 2",
     }),
   ).toHaveValue("PERMISJON");
   await expect(
@@ -426,10 +425,7 @@ test("tariffendring må starte før skjæringstidspunkt", async ({ page }) => {
 
   await page.goto(`/fp-im-dialog/${uuid}`);
   await page.getByRole("link", { name: "Endre inntekt" }).click();
-  await page
-    .getByLabel("Hva er årsaken til endringen?")
-    .first()
-    .selectOption("TARIFFENDRING");
+  await page.getByLabel("Årsak til endring 1").selectOption("TARIFFENDRING");
 
   await page.getByLabel("Fra og med").first().fill("30.05.2024");
   await page.getByLabel("Ble kjent fra").fill("31.05.2024");
