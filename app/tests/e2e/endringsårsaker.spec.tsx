@@ -17,16 +17,14 @@ test("endringsårsaker uten ekstra felter", async ({ page }) => {
     page.getByText("Dette hjelper oss å forstå avviket fra rapportert lønn."),
   ).toBeVisible();
 
-  await page.getByLabel("Hva er årsaken til endringen?").selectOption("Bonus");
+  await page.getByLabel("Årsak til endring 1").selectOption("Bonus");
   await expect(page.getByText("Fra og med")).toBeVisible({ visible: false });
   await expect(page.getByText("Til og med")).toBeVisible({ visible: false });
   await expect(page.getByText("Bonus")).toBeVisible({
     visible: false,
   });
 
-  await page
-    .getByLabel("Hva er årsaken til endringen?")
-    .selectOption("Nyansatt");
+  await page.getByLabel("Årsak til endring 1").selectOption("Nyansatt");
   await expect(page.getByText("Fra og med")).toBeVisible({ visible: false });
   await expect(page.getByText("Til og med")).toBeVisible({ visible: false });
   await expect(page.getByText("Legg inn dato for Nyansatt")).toBeVisible({
@@ -34,7 +32,7 @@ test("endringsårsaker uten ekstra felter", async ({ page }) => {
   });
 
   await page
-    .getByLabel("Hva er årsaken til endringen?")
+    .getByLabel("Årsak til endring 1")
     .selectOption("Ferietrekk / utbetaling av feriepenger");
   await expect(page.getByText("Fra og med")).toBeVisible({ visible: false });
   await expect(page.getByText("Til og med")).toBeVisible({ visible: false });
@@ -43,7 +41,7 @@ test("endringsårsaker uten ekstra felter", async ({ page }) => {
   ).toBeVisible({ visible: false });
 
   await page
-    .getByLabel("Hva er årsaken til endringen?")
+    .getByLabel("Årsak til endring 1")
     .selectOption("Feil rapportering til a-ordningen");
   await expect(page.getByText("Fra og med")).toBeVisible({ visible: false });
   await expect(page.getByText("Til og med")).toBeVisible({ visible: false });
@@ -89,7 +87,7 @@ test("endringsårsaker med fom og tom dato (kun ferie)", async ({ page }) => {
     page.getByText("Dette hjelper oss å forstå avviket fra rapportert lønn."),
   ).toBeVisible();
 
-  await page.getByLabel("Hva er årsaken til endringen?").selectOption("Ferie");
+  await page.getByLabel("Årsak til endring 1").selectOption("Ferie");
   await expect(page.getByText(`Legg inn periode for ferie:`)).toBeVisible({
     visible: true,
   });
@@ -108,9 +106,7 @@ test("endringsårsaker med fom og valgfri tom dato", async ({ page }) => {
     page.getByText("Dette hjelper oss å forstå avviket fra rapportert lønn."),
   ).toBeVisible();
 
-  await page
-    .getByLabel("Hva er årsaken til endringen?")
-    .selectOption("Sykefravær");
+  await page.getByLabel("Årsak til endring 1").selectOption("Sykefravær");
   await expect(page.getByText(`Legg inn periode for sykefravær:`)).toBeVisible({
     visible: true,
   });
@@ -119,9 +115,7 @@ test("endringsårsaker med fom og valgfri tom dato", async ({ page }) => {
   await page.getByText("Ansatt har fremdeles sykefravær").click();
   await expect(page.getByText("Til og med")).toBeDisabled();
 
-  await page
-    .getByLabel("Hva er årsaken til endringen?")
-    .selectOption("Permisjon");
+  await page.getByLabel("Årsak til endring 1").selectOption("Permisjon");
   await expect(page.getByText(`Legg inn periode for permisjon:`)).toBeVisible({
     visible: true,
   });
@@ -131,9 +125,7 @@ test("endringsårsaker med fom og valgfri tom dato", async ({ page }) => {
 
   await expect(page.getByText("Til og med")).toBeEnabled();
 
-  await page
-    .getByLabel("Hva er årsaken til endringen?")
-    .selectOption("Permittering");
+  await page.getByLabel("Årsak til endring 1").selectOption("Permittering");
   await expect(
     page.getByText(`Legg inn periode for permittering:`),
   ).toBeVisible({
@@ -159,9 +151,7 @@ test("oppsummering vises riktig når tomdato er gjort valgfri", async ({
   await page.getByRole("button", { name: "Endre månedslønn" }).click();
   await page.getByText("Endret månedsinntekt").fill("50000");
 
-  await page
-    .getByLabel("Hva er årsaken til endringen?")
-    .selectOption("Sykefravær");
+  await page.getByLabel("Årsak til endring 1").selectOption("Sykefravær");
   await page.getByLabel("Fra og med").fill("01.6.2028");
   await page.getByRole("button", { name: "Neste steg" }).click();
   await expectError({
@@ -212,9 +202,7 @@ const forventFomDatoForEndringsÅrsak = async ({
   page: Page;
   endringsÅrsak: string;
 }) => {
-  await page
-    .getByLabel("Hva er årsaken til endringen?")
-    .selectOption(endringsÅrsak);
+  await page.getByLabel("Årsak til endring 1").selectOption(endringsÅrsak);
   await expect(
     page.getByText(`Legg inn dato for ${endringsÅrsak}:`),
   ).toBeVisible({

@@ -142,7 +142,7 @@ export function Inntekt({
       {!erAInntektNede && !isOpen && (
         <Button
           className="w-max"
-          icon={<PencilIcon />}
+          icon={<PencilIcon aria-hidden />}
           onClick={onOpen}
           size="medium"
           type="button"
@@ -495,7 +495,7 @@ function Endringsårsaker({
                 formState.errors?.endringAvInntektÅrsaker?.[index]?.årsak
                   ?.message
               }
-              label="Hva er årsaken til endringen?"
+              label={`Årsak til endring ${index + 1}`}
               {...register(`endringAvInntektÅrsaker.${index}.årsak`, {
                 required: "Må oppgis",
               })}
@@ -516,7 +516,7 @@ function Endringsårsaker({
               <Button
                 aria-label="Slett endringsårsak"
                 className="w-fit ax-md:absolute top-8 right-0"
-                icon={<TrashIcon />}
+                icon={<TrashIcon aria-hidden />}
                 onClick={() => remove(index)}
                 type="button"
                 variant="tertiary"
@@ -531,7 +531,7 @@ function Endringsårsaker({
       })}
       <Button
         className="w-fit"
-        icon={<PlusIcon />}
+        icon={<PlusIcon aria-hidden />}
         iconPosition="left"
         onClick={() => append(ENDRINGSÅRSAK_TEMPLATE)}
         size="medium"

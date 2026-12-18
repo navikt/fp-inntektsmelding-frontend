@@ -300,7 +300,7 @@ export const Steg1HentOpplysninger = () => {
             {(hentPersonMutation.data?.arbeidsforhold.length ?? 0) > 1 && (
               <Button
                 className="w-fit"
-                icon={<ArrowRightIcon />}
+                icon={<ArrowRightIcon aria-hidden />}
                 iconPosition="right"
                 loading={opprettOpplysningerMutation.isPending}
                 onClick={async () => {
@@ -329,7 +329,7 @@ export const Steg1HentOpplysninger = () => {
               0) > 1 && (
               <Button
                 className="w-fit"
-                icon={<ArrowRightIcon />}
+                icon={<ArrowRightIcon aria-hidden />}
                 iconPosition="right"
                 loading={opprettOpplysningerUregistrertMutation.isPending}
                 onClick={async () => {

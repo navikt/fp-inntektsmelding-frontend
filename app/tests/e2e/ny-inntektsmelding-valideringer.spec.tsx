@@ -84,7 +84,7 @@ test("Gå igjennom skjema og test alle valideringer", async ({ page }) => {
 
   await expectError({
     page,
-    label: "Hva er årsaken til endringen?",
+    label: "Årsak til endring 1",
     error: "Må oppgis",
   });
 
@@ -100,9 +100,14 @@ test("Gå igjennom skjema og test alle valideringer", async ({ page }) => {
     label: "Endret månedsinntekt",
     error: "Beløpet er for stort",
   });
-  await page.getByText("Endret månedsinntekt").fill("50000");
+  const endretMånedsinntekt = page.getByRole("textbox", {
+    name: "Endret månedsinntekt",
+    exact: true,
+  });
+  await endretMånedsinntekt.fill("50000");
+  await expect(endretMånedsinntekt).toHaveValue("50\u{A0}000");
 
-  await page.getByLabel("Hva er årsaken til endringen?").selectOption("Ferie");
+  await page.getByLabel("Årsak til endring 1").selectOption("Ferie");
 
   await page.getByRole("button", { name: "Neste steg" }).click();
   await expectError({
@@ -135,12 +140,16 @@ test("Gå igjennom skjema og test alle valideringer", async ({ page }) => {
   await page.getByLabel("Til og med").fill("01.5.2024");
 
   await page.getByRole("button", { name: "Legg til ny endringsårsak" }).click();
-  await expect(page.getByText("Hva er årsaken til endringen?")).toHaveCount(2);
-
-  await page
-    .getByLabel("Hva er årsaken til endringen?")
-    .nth(1)
-    .selectOption("Ferie");
+  const førsteÅrsak = page.getByRole("combobox", {
+    name: "Årsak til endring 1",
+    exact: true,
+  });
+  const andreÅrsak = page.getByRole("combobox", {
+    name: "Årsak til endring 2",
+    exact: true,
+  });
+  await expect(førsteÅrsak).toHaveValue("FERIE");
+  await andreÅrsak.selectOption("Ferie");
   await page.getByRole("button", { name: "Neste steg" }).click();
   await expectError({
     page,
@@ -150,7 +159,8 @@ test("Gå igjennom skjema og test alle valideringer", async ({ page }) => {
   });
 
   await page.getByRole("button", { name: "Slett endringsårsak" }).click();
-  await expect(page.getByText("Hva er årsaken til endringen?")).toHaveCount(1);
+  await expect(andreÅrsak).toHaveCount(0);
+  await expect(førsteÅrsak).toHaveValue("FERIE");
 
   /**
   Test Utbetaling og Refusjon
@@ -440,6 +450,10 @@ test("Lim inn inntekt skal også formattere input", async ({
   await page.evaluate(() =>
     globalThis.navigator.clipboard.writeText("30 000,0123456"),
   );
-  await page.getByLabel("Endret månedsinntekt").press("ControlOrMeta+v");
-  await expect(page.getByLabel("30000,01", { exact: true })).toBeVisible();
+  const endretMånedsinntekt = page.getByRole("textbox", {
+    name: "Endret månedsinntekt",
+    exact: true,
+  });
+  await endretMånedsinntekt.press("ControlOrMeta+v");
+  await expect(endretMånedsinntekt).toHaveValue("30\u{A0}000,01");
 });

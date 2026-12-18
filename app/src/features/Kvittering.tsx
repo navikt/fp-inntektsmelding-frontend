@@ -115,7 +115,7 @@ export const Kvittering = ({
             as="a"
             download={`inntektsmelding-${inntektsmeldingUuid}.pdf`}
             href={hentInntektsmeldingPdfUrl(inntektsmeldingUuid)}
-            icon={<DownloadIcon />}
+            icon={<DownloadIcon aria-hidden />}
             iconPosition="left"
             variant="secondary"
           >
