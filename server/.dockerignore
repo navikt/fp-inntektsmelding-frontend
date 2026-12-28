@@ -1,12 +1,5 @@
-# ignore everything
 *
-
-# except
-!.env
-!src/
+!package.json
+!dist/
+!node_modules/
 !public/
-!tsconfig.json
-!package*.json
-!node_modules
-!dist
-!vite-dev-server.html
